@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-paper-100 text-ink font-body antialiased;
+    background-image: radial-gradient(circle at 1px 1px, rgba(44,36,22,.045) 1px, transparent 0);
+    background-size: 24px 24px;
+  }
+  ::selection { @apply bg-gold-100 text-ink; }
+  * { @apply border-paper-400; }
+}
+
+@layer components {
+  .container-shell { @apply mx-auto w-full max-w-7xl px-5 sm:px-8; }
+  .card {
+    @apply bg-paper-50 border-2 border-paper-400 rounded-retro shadow-card;
+  }
+  .card-soft {
+    @apply bg-paper-50 border border-paper-400 rounded-2xl shadow-soft;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-olive-600 px-5 py-3 text-sm font-semibold text-paper-50 transition hover:bg-olive-700 hover:-translate-y-0.5 disabled:opacity-60 disabled:pointer-events-none;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border-2 border-paper-400 bg-paper-50 px-5 py-3 text-sm font-semibold text-ink transition hover:bg-paper-200 disabled:opacity-60 disabled:pointer-events-none;
+  }
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-danger-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-danger-700 disabled:opacity-60 disabled:pointer-events-none;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold text-ink-soft transition hover:bg-paper-200 hover:text-ink;
+  }
+  .input {
+    @apply w-full rounded-xl border-2 border-paper-400 bg-paper-50 px-4 py-3 text-sm text-ink outline-none transition placeholder:text-ink-faint focus:border-olive-600 focus:ring-4 focus:ring-olive-100;
+  }
+  .label { @apply mb-2 block text-sm font-semibold text-ink; }
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-paper-400 bg-paper-200 px-3 py-1 text-[11px] font-mono font-medium uppercase tracking-[.08em] text-ink-soft;
+  }
+  .eyebrow {
+    @apply font-mono text-[11px] font-medium uppercase tracking-[.18em] text-olive-700;
+  }
+  .link { @apply font-semibold text-olive-700 underline decoration-paper-400 underline-offset-4 hover:text-rust-600; }
+  .error-text { @apply mt-2 text-xs font-medium text-danger-600; }
+}
