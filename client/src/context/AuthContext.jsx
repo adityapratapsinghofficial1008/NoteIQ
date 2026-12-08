@@ -9,7 +9,7 @@ export function AuthProvider({ children }) {
 
   const refreshUser = async () => {
     try {
-      const { data } = await authApi.me({ skipAuthRefresh: true });
+      const { data } = await authApi.me();
       setUser(data.data.user);
       return data.data.user;
     } catch {
@@ -22,7 +22,7 @@ export function AuthProvider({ children }) {
     let active = true;
     (async () => {
       try {
-        const { data } = await authApi.me({ skipAuthRefresh: true });
+        const { data } = await authApi.me();
         if (active) setUser(data.data.user);
       } catch {
         if (active) setUser(null);

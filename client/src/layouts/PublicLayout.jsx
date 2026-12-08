@@ -1,16 +1,23 @@
 import { Link, Outlet, useLocation } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import Logo from '../components/Logo';
+import { useAuth } from '../context/AuthContext';
 
 export default function PublicLayout() {
   const { pathname } = useLocation();
+  const { user } = useAuth();
   const isHome = pathname === '/';
   return (
     <div className="flex min-h-screen flex-col">
       <header className="sticky top-0 z-40 border-b-2 border-paper-400 bg-paper-100/90 backdrop-blur">
         <div className="container-shell flex h-[76px] items-center justify-between gap-4">
           <Logo />
-          {isHome ? (
+          {user ? (
+            <div className="flex items-center gap-2 sm:gap-3">
+              {isHome && <a href="#how-it-works" className="btn-ghost hidden md:inline-flex">How it works</a>}
+              <Link to="/dashboard" className="btn-primary px-4 py-2.5">Go to dashboard <ArrowRight size={16} /></Link>
+            </div>
+          ) : isHome ? (
             <div className="flex items-center gap-2 sm:gap-3">
               <a href="#how-it-works" className="btn-ghost hidden md:inline-flex">How it works</a>
               <Link to="/login" className="btn-secondary px-4 py-2.5">Log in</Link>
